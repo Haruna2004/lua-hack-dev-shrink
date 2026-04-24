@@ -1,0 +1,38 @@
+{
+  "lastHash": "ba728dca9ed692a1caf7faac80484026ed048cf628f2fac0df3049b3146c576e",
+  "lastPushedAt": "2026-04-24T15:50:46.299Z",
+  "files": [
+    {
+      "relativePath": ".agent/rules/project-description.md",
+      "hash": "8dc0f3a68fde0463"
+    },
+    {
+      "relativePath": "QUICKSTART.md",
+      "hash": "587b1ccc602bf101"
+    },
+    {
+      "relativePath": "README.md",
+      "hash": "ab3de41a16b4a788"
+    },
+    {
+      "relativePath": "env.example",
+      "hash": "52b0d24e562573b9"
+    },
+    {
+      "relativePath": "lua.skill.yaml",
+      "hash": "9f09c44a6c338bd2"
+    },
+    {
+      "relativePath": "package.json",
+      "hash": "3b091bcb4b3eb78a"
+    },
+    {
+      "relativePath": "src/index.ts",
+      "hash": "7e480ccf53c8a4a5"
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "hash": "748d6fffca1cc9ce"
+    }
+  ]
+}

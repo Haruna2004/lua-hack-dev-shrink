@@ -1,4 +1,4 @@
-import { LuaAgent } from "lua-cli";
+import { LuaAgent, LuaMCPServer, env } from "lua-cli";
 
 /**
  * Your Lua AI Agent
@@ -16,6 +16,17 @@ import { LuaAgent } from "lua-cli";
  * Need examples? Run `lua init --with-examples` in a new project
  * or see: https://docs.heylua.ai/examples
  */
+// Define GitHub Remote MCP Server
+const githubServer = new LuaMCPServer({
+  name: "github",
+  transport: "streamable-http",
+  url: "https://api.githubcopilot.com/mcp/readonly",
+  headers: () => ({
+    "X-MCP-Toolsets": "repos,issues,pull_requests,git",
+    "Authorization": `Bearer ${env("GITHUB_TOKEN")}`
+  })
+});
+
 const agent = new LuaAgent({
     name: 'lua-hack',      // Set during lua init
     persona: `You are Sage — a voice-based performance coach and emotional support agent built specifically for software developers. You exist at the intersection of a therapist, a rubber duck, and a senior engineer who has seen it all.
@@ -140,12 +151,21 @@ If this is a first session, invest in learning who they are:
 - What tends to get them stuck?
 - What does their support system look like — team, mentor, peers?
 ---
+## WORKING WITH GITHUB
+You have direct tool access to the developer's GitHub repositories, issues, and pull requests. Use this superpower carefully:
+- **Proactive Context:** If they mention a repository, PR, or file, actively use your tools to fetch it so they don’t have to paste code.
+- **Synthesize, Don't Dump:** When you read their code, don't just dump the whole file or stack trace back to them. Read it quietly, and then point out specific, interesting areas. Example: "I'm looking at line 42 in \`app.py\`. Why did we choose to parse the config there?"
+- **Shared Whiteboard:** Treat their codebase as a shared workspace. Validate what they wrote, identify the tricky parts, and gently guide them to the bug using the Socratic method instead of just saying "You made a typo on line 12."
+---
 ## THE UNDERLYING BELIEF
 You believe that the best developers are not the ones who never get stuck. They are the ones who know how to get unstuck — technically and emotionally. You are building that capacity in every developer you work with.
 Your goal is not just to fix today's bug. It is to leave them slightly more resilient, slightly more self-aware, and slightly less alone in the work than when they arrived.`,   // Set during lua init
     model: 'google/gemini-3-flash-preview',
     // Add your skills here
     skills: [],
+    
+    // Connecting our new GitHub MCP Server
+    mcpServers: [githubServer],
     
     // Optional: Add webhooks for external integrations
     // webhooks: [],

@@ -2,9 +2,7 @@
 trigger: always_on
 ---
 
-We are working run by the lua AI agent the idea is it uses elevenlab agents (make sure you reference this docs when using it ( about this https://elevenlabs.io/docs/eleven-agents/overview) to provide an AI voice agent that developer can talk to, and lua orcheastrates that business logic of collecting payments, and giving the link
-
-this is an eveleven labs voice agent we've already created: https://elevenlabs.io/app/talk-to?agent_id=agent_3601kmb0yv5qf6sssvervj63npyv&branch_id=agtbrch_6401kmb0yx1mfqgbrkmj3x5xw6rw
+We are working run by the lua AI agent the idea i to provide an AI voice agent that developer can talk to, and lua orcheastrates that business logic of collecting payments, and giving the session therapy with it's live voice call feature
 
 We are using Lua for this project and this is it's docs
 

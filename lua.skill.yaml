@@ -6,4 +6,9 @@ webhooks: []
 jobs: []
 preprocessors: []
 postprocessors: []
-mcpServers: []
+mcpServers:
+  - mcpServerId: e0fe8aaa-eb72-4c4f-bab4-949592c749b6
+    name: github
+backup:
+  lastHash: ba728dca9ed692a1caf7faac80484026ed048cf628f2fac0df3049b3146c576e
+  lastPushedAt: '2026-04-24T15:50:46.299Z'
